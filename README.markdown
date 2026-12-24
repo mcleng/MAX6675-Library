@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
-  <img alt="McLaughlin Engineering" src="images/logo-light.svg" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="images/banner-dark.svg">
+  <img alt="McLaughlin Engineering: MAX6675 Library, Arduino library" src="images/banner-light.svg" width="100%">
 </picture>
 
 > **Archived.** This project is no longer maintained or sold. The files stay here for reference. See [mclaughlin.engineering](https://mclaughlin.engineering) for current work.
