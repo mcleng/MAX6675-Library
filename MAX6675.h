@@ -24,7 +24,7 @@ class MAX6675
     uint8_t _SO_pin;
     uint8_t _SCK_pin;
     uint8_t _units;
-    uint8_t chip_read(uint8_t CS_pin, uint8_t &error_tc);
+    void clock_pulse();
 };
 
 #endif

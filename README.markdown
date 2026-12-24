@@ -12,6 +12,16 @@ Version: **2.0.1**
 This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0 Unported License</a>.
 
 
+Install
+-------
+
+1. On GitHub, choose _Code_, then _Download ZIP_.
+2. In the Arduino IDE, choose _Sketch_, _Include Library_, _Add .ZIP Library_ and pick the file.
+3. Open _File_, _Examples_, and look for `read_temp` under this library.
+
+Name your own pin variables something other than `SCK`, such as `SCK_PIN`. Current Arduino versions already define `SCK`.
+
+
 Summary
 -------
 

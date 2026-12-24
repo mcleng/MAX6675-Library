@@ -9,15 +9,15 @@
 #include <MAX6675.h>
 
 int LED1 = 9;             // Status LED Pin
-int CS = 10;             // CS pin on MAX6675
-int SO = 12;              // SO pin of MAX6675
-int SCK = 13;             // SCK pin of MAX6675
+int CS_PIN = 10;             // CS pin on MAX6675
+int SO_PIN = 12;              // SO pin of MAX6675
+int SCK_PIN = 13;             // SCK pin of MAX6675
 int units = 2;            // Units to readout temp (0 = raw, 1 = ˚C, 2 = ˚F)
 float temperature = 0.0;  // Temperature output variable
 
 
 // Initialize the MAX6675 Library for our chip
-MAX6675 temp(CS,SO,SCK,units);
+MAX6675 temp(CS_PIN,SO_PIN,SCK_PIN,units);
 
 
 // Setup Serial output and LED Pin  

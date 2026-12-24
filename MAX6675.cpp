@@ -47,34 +47,28 @@ float MAX6675::read_temp()
     */
     digitalWrite(_CS_pin,LOW);
 
-    /* Cycle the clock for dummy bit 15 */
-    digitalWrite(_SCK_pin,HIGH);
-    delay(1);
-    digitalWrite(_SCK_pin,LOW);
-
-     /*
-      Read bits 14-3 from MAX6675 for the Temp. Loop for each bit reading
-      the value and storing the final value in 'temp'
+    /*
+      The chip puts dummy bit 15 on SO when CS goes low, then moves to the next
+      bit on each falling edge of the clock, so read SO after SCK goes low.
+      The first clock moves past bit 15.
     */
+
+    /* Read bits 14-3, the temperature */
     for (int i=11; i>=0; i--) {
-        digitalWrite(_SCK_pin,HIGH);
-        value += digitalRead(_SO_pin) << i;
-        digitalWrite(_SCK_pin,LOW);
+        clock_pulse();
+        value |= (uint16_t)digitalRead(_SO_pin) << i;
     }
 
-    /* Read the TC Input inp to check for TC Errors */
-    digitalWrite(_SCK_pin,HIGH);
+    /* Read bit 2, the thermocouple input, to check for TC errors */
+    clock_pulse();
     error_tc = digitalRead(_SO_pin);
-    digitalWrite(_SCK_pin,LOW);
 
     /*
-      Read the last two bits from the chip, faliure to do so will result
-      in erratic readings from the chip.
+      Clock out the last bits to finish the 16 clock read, failure to do so
+      will result in erratic readings from the chip.
     */
-    for (int i=1; i>=0; i--) {
-        digitalWrite(_SCK_pin,HIGH);
-        delay(1);
-        digitalWrite(_SCK_pin,LOW);
+    for (int i=0; i<3; i++) {
+        clock_pulse();
     }
 
     // Disable Device
@@ -106,4 +100,13 @@ float MAX6675::read_temp()
     } else {
         return temp;
     }
+}
+
+/* One clock cycle. The delays give SO time to settle on fast boards. */
+void MAX6675::clock_pulse()
+{
+    digitalWrite(_SCK_pin,HIGH);
+    delayMicroseconds(1);
+    digitalWrite(_SCK_pin,LOW);
+    delayMicroseconds(1);
 }
