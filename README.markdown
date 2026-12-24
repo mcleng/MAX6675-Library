@@ -1,3 +1,10 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
+  <img alt="McLaughlin Engineering" src="images/logo-light.svg" width="320">
+</picture>
+
+> **Archived.** This project is no longer maintained or sold. The files stay here for reference. See [mclaughlin.engineering](https://mclaughlin.engineering) for current work.
+
 MAX6675 Arduino Library
 =======================
 Version: **2.0.1**
@@ -25,4 +32,3 @@ Variables:
 Following this you can use the _read_temp()_ function to return the temperature as a float.
 
 	temperature = temp0.read_temp();
-	
